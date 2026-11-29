@@ -1,7 +1,8 @@
 use crate::ErrorNM;
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq, Eq, strum_macros::Display)]
 pub enum ErrorSW {
+    #[strum(to_string="ErrorNM({0})")]
     ErrorNM(ErrorNM),
     UpHead,
     UnknownDir,

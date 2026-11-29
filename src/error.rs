@@ -1,4 +1,4 @@
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, strum_macros::Display)]
 pub enum ErrorNM {
     NoPermissionCreateGroup,
     ObjectNotFound,
