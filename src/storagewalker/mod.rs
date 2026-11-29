@@ -5,6 +5,7 @@ use std::sync::Arc;
 
 use crate::{CleanerTrait, ErrorNM, Group, NestMem, ObjectType, ToObject};
 
+#[derive(Clone)]
 pub struct StorageWalker {
     pub current_dir: Arc<Group>,
     root_dir: Arc<Group>,
