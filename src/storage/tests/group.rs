@@ -17,7 +17,6 @@ fn test_group_creation_and_permissions() {
 
     let leaf_group = Object::group(
         "leaf".to_string(),
-        false,
         GroupTtlPolicy::LazyItemTtl,
         nestmem.get_root_weak(),
     )
@@ -28,19 +27,10 @@ fn test_group_creation_and_permissions() {
 
     let dup_res = Object::group(
         "leaf".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         nestmem.get_root_weak(),
     );
     assert_eq!(dup_res.unwrap_err(), ErrorNM::GroupExists);
-
-    let sub_res = Object::group(
-        "sub".to_string(),
-        true,
-        GroupTtlPolicy::LazyItemTtl,
-        Arc::downgrade(&leaf_group),
-    );
-    assert_eq!(sub_res.unwrap_err(), ErrorNM::NoPermissionCreateGroup);
 
     let item_res = Object::item(
         "key1".to_string(),
@@ -57,7 +47,6 @@ fn test_items_lookup_and_filtering() {
 
     let group = Object::group(
         "data".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         nestmem.get_root_weak(),
     )
@@ -79,7 +68,6 @@ fn test_items_lookup_and_filtering() {
     .unwrap();
     Object::group(
         "sub_g".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         Arc::downgrade(&group),
     )
@@ -112,7 +100,6 @@ fn test_contains_group_recursive() {
 
     let g1 = Object::group(
         "g1".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         nestmem.get_root_weak(),
     )
@@ -120,7 +107,6 @@ fn test_contains_group_recursive() {
 
     let g2 = Object::group(
         "g2".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         Arc::downgrade(&g1),
     )
@@ -128,7 +114,6 @@ fn test_contains_group_recursive() {
 
     let g3 = Object::group(
         "g3".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         Arc::downgrade(&g2),
     )
@@ -136,7 +121,6 @@ fn test_contains_group_recursive() {
 
     let separate_group = Object::group(
         "other".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         nestmem.get_root_weak(),
     )
@@ -155,7 +139,6 @@ fn test_delete_obj_and_to_object_lifecycle() {
 
     let group = Object::group(
         "users".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         nestmem.get_root_weak(),
     )
@@ -195,7 +178,6 @@ fn test_cleanup_ttl() {
 
     let group = Object::group(
         "cache".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         nestmem.get_root_weak(),
     )
@@ -253,14 +235,12 @@ fn test_concurrent_access_and_uniqueness() {
             b.wait();
             let race_group = Object::group(
                 "race_group".to_string(),
-                true,
                 GroupTtlPolicy::LazyItemTtl,
                 nm.get_root_weak(),
             );
 
             let my_group = Object::group(
                 format!("worker_{i}"),
-                true,
                 GroupTtlPolicy::LazyItemTtl,
                 nm.get_root_weak(),
             )

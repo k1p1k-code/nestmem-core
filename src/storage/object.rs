@@ -59,14 +59,13 @@ impl Object {
 
     pub fn group(
         name: String,
-        allowed_groups: bool,
         ttl_policy: GroupTtlPolicy,
         parent: Weak<Group>,
     ) -> Result<Arc<Group>, ErrorNM> {
         let arc_parent = parent.upgrade().ok_or(ErrorNM::ParentNotExist)?;
         let mut created_group = None;
         let arc_object = Arc::new_cyclic(|weak_self| {
-            let group = Group::new(weak_self.clone(), ttl_policy, allowed_groups);
+            let group = Group::new(weak_self.clone(), ttl_policy);
             created_group = Some(group.clone());
             Object {
                 parent,
@@ -136,7 +135,6 @@ mod tests {
         );
         let group = Object::group(
             "users".to_string(),
-            true,
             GroupTtlPolicy::LazyItemTtl,
             nestmem.get_root_weak(),
         )

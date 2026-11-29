@@ -5,7 +5,6 @@ fn check_defualt() {
     let nestmem: NestMem<CleanerThread> = NestMem::new();
     let _group = Object::group(
         "Auth".to_string(),
-        false,
         GroupTtlPolicy::LazyItemTtl,
         nestmem.get_root_weak(),
     )
@@ -21,7 +20,6 @@ fn check_work_ttl_lazy() {
     let nestmem: NestMem<CleanerThread> = NestMem::new();
     let group = Object::group(
         "auth".to_string(),
-        false,
         GroupTtlPolicy::LazyItemTtl,
         nestmem.get_root_weak(),
     )
@@ -54,7 +52,6 @@ async fn check_default_async() {
     let nestmem: NestMem<CleanerTokio> = NestMem::new();
     let _group = Object::group(
         "Auth".to_string(),
-        false,
         GroupTtlPolicy::LazyItemTtl,
         nestmem.get_root_weak(),
     )
@@ -70,7 +67,6 @@ async fn check_work_ttl_async() {
     let nestmem: NestMem<CleanerTokio> = NestMem::new();
     let group = Object::group(
         "auth".to_string(),
-        false,
         GroupTtlPolicy::LazyItemTtl,
         nestmem.get_root_weak(),
     )

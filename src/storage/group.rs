@@ -16,7 +16,6 @@ pub struct Group {
     pub(crate) is_attached: AtomicBool,
     pub(crate) objects: DashMap<String, Arc<Object>>,
     ttl_policy: GroupTtlPolicy,
-    allowed_groups: bool,
 }
 
 impl Group {
@@ -40,22 +39,16 @@ impl Group {
             is_attached: AtomicBool::new(true),
             objects: DashMap::new(),
             ttl_policy: GroupTtlPolicy::LazyItemTtl,
-            allowed_groups: true,
         })
     }
 
-    pub fn new(
-        object: Weak<Object>,
-        ttl_policy: GroupTtlPolicy,
-        allowed_groups: bool,
-    ) -> Arc<Self> {
+    pub fn new(object: Weak<Object>, ttl_policy: GroupTtlPolicy) -> Arc<Self> {
         Arc::new_cyclic(|weak_self| Group {
             self_weak: weak_self.clone(),
             object: Some(object),
             is_attached: AtomicBool::new(false),
             objects: DashMap::new(),
             ttl_policy,
-            allowed_groups,
         })
     }
 
@@ -107,10 +100,6 @@ impl Group {
     }
 
     pub fn new_group(&self, key: String, obj: Arc<Object>) -> Result<Arc<Group>, ErrorNM> {
-        if !self.allowed_groups {
-            return Err(ErrorNM::NoPermissionCreateGroup);
-        }
-
         let ObjectType::Group(group) = &obj.typ else {
             return Err(ErrorNM::InvalidObject);
         };

@@ -61,14 +61,12 @@ fn check_up_cd() {
     let root = Group::new_root();
     let shop = Object::group(
         "shop".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         Arc::downgrade(&root),
     )
     .unwrap();
     let products = Object::group(
         "products".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         Arc::downgrade(&shop),
     )
@@ -81,7 +79,6 @@ fn check_up_cd() {
     let mut products_walker = StorageWalker::from_group(products.clone());
     let _orders = Object::group(
         "orders".to_string(),
-        true,
         GroupTtlPolicy::LazyItemTtl,
         Arc::downgrade(&products),
     )
