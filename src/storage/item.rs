@@ -14,8 +14,8 @@ pub struct Item {
 }
 
 impl Item {
-    pub(crate) fn new(value: String, ttl: Option<SystemTtl>, object: Weak<Object>) -> Arc<Self> {
-        Arc::new(Self { object, value, ttl })
+    pub(crate) fn new(value: impl Into<String>, ttl: Option<SystemTtl>, object: Weak<Object>) -> Arc<Self> {
+        Arc::new(Self { object, value: value.into(), ttl })
     }
     pub fn to_object(&self) -> Result<Arc<Object>, ErrorNM> {
         self.object.upgrade().ok_or(ErrorNM::ObjectNotFound)

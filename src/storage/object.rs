@@ -38,7 +38,7 @@ impl Object {
 
     pub fn item(
         name: impl Into<String>,
-        value: String,
+        value: impl Into<String>,
         ttl: Option<SystemTtl>,
         parent: Weak<Group>,
     ) -> Result<Arc<Item>, ErrorNM> {
