@@ -1,7 +1,7 @@
-use std::sync::{
+use std::{borrow::Borrow, sync::{
     Arc, Weak,
     atomic::{AtomicBool, Ordering},
-};
+}};
 
 use crate::error::ErrorNM;
 use crate::storage::group_ttl::GroupTtlPolicy;
@@ -158,9 +158,9 @@ impl Group {
         }
     }
 
-    pub fn find_obj_for_key(&self, key: impl AsRef<str>) -> Result<Arc<Object>, ErrorNM> {
+    pub fn find_obj_for_key(&self, key: impl Borrow<str>) -> Result<Arc<Object>, ErrorNM> {
         self.objects
-            .get(key.as_ref())
+            .get(key.borrow())
             .map(
                 |guard: dashmap::mapref::one::Ref<'_, String, Arc<Object>>| {
                     Arc::clone(guard.value())

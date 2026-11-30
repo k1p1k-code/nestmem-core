@@ -1,7 +1,7 @@
 pub(crate) mod error;
 use error::ErrorSW;
 
-use std::sync::Arc;
+use std::{borrow::Borrow, sync::Arc};
 
 use crate::{CleanerTrait, ErrorNM, Group, NestMem, ObjectType, ToObject};
 
@@ -46,7 +46,7 @@ impl StorageWalker {
         Ok(())
     }
 
-    pub fn cd_str(&mut self, name: impl AsRef<str>) -> Result<(), ErrorSW> {
+    pub fn cd_str(&mut self, name: impl Borrow<str>) -> Result<(), ErrorSW> {
         let ObjectType::Group(group) = &self.current_dir.find_obj_for_key(name)?.typ else {
             return Err(ErrorSW::InvalidObject);
         };
