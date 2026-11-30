@@ -37,7 +37,7 @@ impl Object {
     }
 
     pub fn item(
-        name: String,
+        name: impl Into<String>,
         value: String,
         ttl: Option<SystemTtl>,
         parent: Weak<Group>,
@@ -58,7 +58,7 @@ impl Object {
     }
 
     pub fn group(
-        name: String,
+        name: impl Into<String>,
         ttl_policy: GroupTtlPolicy,
         parent: Weak<Group>,
     ) -> Result<Arc<Group>, ErrorNM> {

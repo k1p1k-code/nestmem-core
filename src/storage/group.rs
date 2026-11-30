@@ -84,13 +84,12 @@ impl Group {
             .collect()
     }
 
-    pub fn new_item(&self, key: String, obj: Arc<Object>) -> Result<Arc<Item>, ErrorNM> {
-        // self.new_object(key, obj);
+    pub fn new_item(&self, key: impl Into<String>, obj: Arc<Object>) -> Result<Arc<Item>, ErrorNM> {
         let ObjectType::Item(item) = &obj.typ else {
             return Err(ErrorNM::InvalidObject);
         };
         let item = Arc::clone(item);
-        match self.objects.entry(key) {
+        match self.objects.entry(key.into()) {
             Entry::Occupied(_) => Err(ErrorNM::ItemExists),
             Entry::Vacant(vacant) => {
                 vacant.insert(obj);
@@ -99,12 +98,12 @@ impl Group {
         }
     }
 
-    pub fn new_group(&self, key: String, obj: Arc<Object>) -> Result<Arc<Group>, ErrorNM> {
+    pub fn new_group(&self, key: impl Into<String>, obj: Arc<Object>) -> Result<Arc<Group>, ErrorNM> {
         let ObjectType::Group(group) = &obj.typ else {
             return Err(ErrorNM::InvalidObject);
         };
         let group = Arc::clone(group);
-        match self.objects.entry(key) {
+        match self.objects.entry(key.into()) {
             Entry::Occupied(_) => Err(ErrorNM::GroupExists),
             Entry::Vacant(vacant) => {
                 if group
